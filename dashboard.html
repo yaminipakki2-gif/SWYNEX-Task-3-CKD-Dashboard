@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SWYNEX Task 3 | CKD Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#17243a;font:15px Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:24px}.hero{background:#14233e;color:white;padding:26px;border-radius:16px}.hero small{color:#adc7ff;letter-spacing:2px}.hero h1{margin:8px 0}.muted{color:#68758b}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card{background:white;border:1px solid #e4eaf2;border-radius:14px;padding:18px}.k{font-size:12px;color:#68758b;font-weight:bold}.v{font-size:30px;font-weight:bold;margin:7px 0}.two{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}h2{font-size:17px;margin:0 0 14px}.split{display:flex;height:17px;border-radius:12px;overflow:hidden;margin:20px 0}.a{width:62.5%;background:#2463eb}.b{width:37.5%;background:#0f9d91}.legend{font-size:13px;color:#68758b}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}select{padding:9px;border:1px solid #d9e1ed;border-radius:8px}.bar{display:grid;grid-template-columns:135px 1fr 55px;gap:9px;align-items:center;margin:17px 0;font-size:13px}.track{height:13px;background:#edf1f7;border-radius:10px;overflow:hidden}.fill{height:100%;background:#2463eb;border-radius:10px}.ins{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ins div{border-left:3px solid #0f9d91;padding-left:12px}.note{font-size:12px;color:#68758b}footer{text-align:center;color:#68758b;font-size:12px;padding:18px}@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}@media(max-width:430px){.ins{grid-template-columns:1fr}.wrap{padding:12px}}
+</style></head><body><main class="wrap">
+<header class="hero"><small>SWYNEX · TASK 3 · HEALTHCARE ANALYTICS</small><h1>Chronic Kidney Disease Dashboard</h1><div>Exploratory summary · 400 records · 25 attributes</div></header>
+<section class="grid">
+<div class="card"><div class="k">TOTAL RECORDS</div><div class="v">400</div><div class="muted">Cleaned dataset</div></div>
+<div class="card"><div class="k">CKD-LABELLED</div><div class="v">250</div><div class="muted">62.5% of records</div></div>
+<div class="card"><div class="k">NOT-CKD-LABELLED</div><div class="v">150</div><div class="muted">37.5% of records</div></div>
+<div class="card"><div class="k">MISSING CELLS</div><div class="v">1,012</div><div class="muted">Across attributes</div></div></section>
+<section class="two"><div class="card"><h2>Class distribution</h2><div class="split"><div class="a"></div><div class="b"></div></div><div class="legend"><span class="dot" style="background:#2463eb"></span>CKD 250 (62.5%) &nbsp; <span class="dot" style="background:#0f9d91"></span>Not CKD 150 (37.5%)</div><p class="note">Dataset labels only; not a clinical diagnosis.</p></div>
+<div class="card"><h2>Mean comparison by class</h2><label class="muted" for="metric">Select measure: </label><select id="metric"><option value="creatinine">Serum creatinine</option><option value="urea">Blood urea</option><option value="hemo">Haemoglobin</option><option value="glucose">Random blood glucose</option></select><div id="chart"></div><p class="note">Group means reported in the Task 2 EDA summary.</p></div></section>
+<section class="card" style="margin-top:12px"><h2>Key observations</h2><div class="ins">
+<div><b>Serum creatinine</b><br>CKD-labelled mean 4.41 vs not-CKD-labelled mean 0.87.</div>
+<div><b>Blood urea</b><br>72.39 vs 32.80, respectively.</div>
+<div><b>Haemoglobin</b><br>10.65 vs 15.19, respectively.</div>
+<div><b>Random blood glucose</b><br>175.42 vs 107.72, respectively.</div>
+<div><b>Hypertension flag</b><br>Marked yes in 147 of 250 CKD-labelled records (58.8%).</div>
+<div><b>Data quality</b><br>1,012 missing cells were identified; no blanket imputation or automatic deletion was applied in the EDA workflow.</div></div></section>
+<section class="card" style="margin-top:12px"><h2>Limitations and disclaimer</h2><p>This dashboard summarizes descriptive patterns from the dataset. Group differences do not establish causation. Missing values may affect comparisons. This is an educational exploratory analytics project only—not a clinical diagnostic tool and not intended for medical decisions.</p></section>
+<footer>Source: SWYNEX Task 2 CKD EDA repository outputs · Educational use only</footer></main>
+<script>
+const d={creatinine:[4.41,.87],urea:[72.39,32.80],hemo:[10.65,15.19],glucose:[175.42,107.72]};
+function draw(){let x=d[document.getElementById('metric').value],m=Math.max(...x)*1.12;document.getElementById('chart').innerHTML=x.map((v,i)=>`<div class="bar"><div>${i?'Not-CKD':'CKD'}-labelled</div><div class="track"><div class="fill" style="width:${v/m*100}%;background:${i?'#0f9d91':'#2463eb'}"></div></div><b>${v.toFixed(2)}</b></div>`).join('')}
+document.getElementById('metric').addEventListener('change',draw);draw();
+</script></body></html>
